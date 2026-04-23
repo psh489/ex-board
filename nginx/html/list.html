@@ -52,9 +52,7 @@
         margin-left: 5px;
         font-weight: normal;
       }
-
       /* --- 반응형 UI 제어 (CSS 미디어 쿼리) --- */
-
       /* 1. PC 환경 (기본값: 더보기 버튼을 완전히 숨김) */
       .mobile-more {
         display: none !important;
@@ -62,7 +60,6 @@
       .pc-pagination {
         display: block;
       }
-
       /* 2. 모바일 환경 (767px 이하) */
       @media (max-width: 767px) {
         .pc-pagination {
@@ -71,7 +68,6 @@
         .mobile-more {
           display: block !important;
         } /* 더보기 버튼 표시 */
-
         /* 모바일 가독성을 위해 번호/작성일 열 숨김 */
         .col-num,
         .col-date {
@@ -147,8 +143,8 @@
       function loadList(page, isAppend) {
         currentPage = page;
         $.ajax({
-          //url: "http://127.0.0.1:8000/board/list?page=${page}",
-          url: "http://127.0.0.1/api/board/list",
+          // 수정된 부분: 절대 경로에서 상대 경로로 변경하여 어디서든 작동하게 함
+          url: "/api/board/list",
           type: "GET",
           success: function (res) {
             // 서버 응답 형태 유연하게 대응 (배열 또는 객체)

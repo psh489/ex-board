@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
@@ -45,7 +45,6 @@
         line-height: 1.7;
         font-size: 1.1rem;
       }
-      /* 에디터에서 작성한 HTML 서식이 잘 보이도록 설정 */
       .view-content img {
         max-width: 100%;
         height: auto;
@@ -91,11 +90,9 @@
     </div>
 
     <script>
-      // 답변 기능을 위해 서버에서 받아온 데이터를 저장할 전역 변수
       let currentData = null;
 
       $(document).ready(function () {
-        // 1. URL에서 idx 값 가져오기
         const urlParams = new URLSearchParams(window.location.search);
         const fidx = urlParams.get("idx");
 
@@ -105,22 +102,17 @@
           return;
         }
 
-        // 2. 서버에 데이터 요청
+        // API 경로에서 http://127.0.0.1 제거
         $.ajax({
-          url: `http://127.0.0.1/api/board/view/${fidx}`,
+          url: `/api/board/view/${fidx}`,
           type: "GET",
           success: function (data) {
             if (data && !data.error) {
-              // 답변 기능을 위해 전체 데이터를 전역 변수에 보관
               currentData = data;
-
-              // 3. 데이터 출력
               $("#subject").text(data.fsubject);
               $("#userName").text(data.fuserName);
               $("#regDate").text(data.fregdate);
               $("#hit").text(data.fhit);
-
-              // 4. 에디터 서식(HTML) 적용
               $("#content").html(data.fcontent);
             } else {
               alert("글을 찾을 수 없거나 삭제되었습니다.");
@@ -134,28 +126,23 @@
         });
       });
 
-      // --- 답변 페이지로 이동하는 함수 ---
       function goReply() {
         if (!currentData) {
           alert("데이터를 불러오는 중입니다. 잠시 후 다시 시도해주세요.");
           return;
         }
-
-        // 부모 글의 계층 정보를 쿼리 스트링으로 전달
         const params = new URLSearchParams({
           mode: "reply",
           p_key: currentData.fkey,
           p_level: currentData.flevel,
           p_step: currentData.fstep,
         });
-
         location.href = `write.html?${params.toString()}`;
       }
 
       function goDelete() {
         const urlParams = new URLSearchParams(window.location.search);
         const idx = urlParams.get("idx");
-
         if (!idx) {
           alert("게시글 번호를 찾을 수 없습니다.");
           return;
@@ -166,7 +153,6 @@
       function goPass(mode) {
         const urlParams = new URLSearchParams(window.location.search);
         const idx = urlParams.get("idx");
-
         if (!idx) {
           alert("게시글 번호를 찾을 수 없습니다.");
           return;

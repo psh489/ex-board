@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
@@ -32,14 +32,12 @@
         <p id="guideText" class="text-muted mb-4">
           게시글을 처리하려면 비밀번호를 입력하세요.
         </p>
-
         <input
           type="password"
           id="fpassword"
           class="form-control form-control-lg mb-3 text-center"
           placeholder="비밀번호 입력"
         />
-
         <div class="d-grid gap-2">
           <button id="btnSubmit" class="btn btn-lg" onclick="handleProcess()">
             확인
@@ -55,7 +53,6 @@
       const mode = urlParams.get("mode"); // 'modify' 또는 'delete'
 
       $(document).ready(function () {
-        // 모드에 따라 UI 변경
         if (mode === "modify") {
           $("#guideText").text("게시글을 수정하려면 비밀번호를 입력하세요.");
           $("#btnSubmit").text("수정하기").addClass("btn-primary");
@@ -65,36 +62,30 @@
         }
       });
 
-      // 통합 처리 함수
       function handleProcess() {
         const password = $("#fpassword").val();
-
         if (!password) {
           alert("비밀번호를 입력해주세요.");
           return;
         }
 
         if (mode === "modify") {
-          // [수정 모드] 비밀번호 확인만 하고 수정 페이지로 이동
           verifyPassword(password);
         } else {
-          // [삭제 모드] 실제 삭제 처리
           if (confirm("정말 이 게시글을 삭제하시겠습니까?")) {
             deletePost(password);
           }
         }
       }
 
-      // 1. 수정 전용: 비밀번호 검증 API 호출
       function verifyPassword(password) {
         $.ajax({
-          url: `http://127.0.0.1/api/board/verify-password/${idx}`,
+          url: `/api/board/verify-password/${idx}`,
           type: "POST",
           data: JSON.stringify({ password: password }),
           contentType: "application/json",
           success: function (res) {
             if (res.result === "success") {
-              // 성공 시 수정 폼으로 이동
               location.href = `modify.html?idx=${idx}`;
             } else {
               alert(res.message || "비밀번호가 일치하지 않습니다.");
@@ -106,10 +97,9 @@
         });
       }
 
-      // 2. 삭제 전용: 실제 삭제 API 호출
       function deletePost(password) {
         $.ajax({
-          url: `http://127.0.0.1/api/board/delete/${idx}`,
+          url: `/api/board/delete/${idx}`,
           type: "POST",
           data: JSON.stringify({ password: password }),
           contentType: "application/json",
@@ -127,7 +117,6 @@
         });
       }
 
-      // 엔터키 처리
       $("#fpassword").on("keypress", function (e) {
         if (e.which == 13) handleProcess();
       });
